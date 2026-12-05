@@ -30,11 +30,13 @@ export default function App() {
     setInterestResult(totalInterest);
   }
   return (
-    <div>
-      <h1>Loan EMI Calculator</h1>
-      <p>Calculate your monthly loan payment</p>
-      <form onSubmit={handleSubmit}>
-        <div>
+    <div className="container">
+      <div className="header">
+        <h1>Loan EMI Calculator</h1>
+        <p>Calculate your monthly loan payment</p>
+      </div>
+      <form onSubmit={handleSubmit} className="calculator-card">
+        <div className="input-container">
           <label htmlFor="loanAmount">Loan Amount (₹) : </label>
           <input
             type="number"
@@ -46,7 +48,7 @@ export default function App() {
             required
           />
         </div>
-        <div>
+        <div className="input-container">
           <label htmlFor="interestRate">Annual Interest Rate (%) : </label>
           <input
             value={interestRate}
@@ -58,7 +60,7 @@ export default function App() {
             required
           />
         </div>
-        <div>
+        <div className="input-container">
           <label htmlFor="loanTenure">Loan Tenure (Years) : </label>
           <input
             value={loanTenure}
@@ -73,7 +75,7 @@ export default function App() {
         <button type="submit">Calculate EMI</button>
       </form>
       {emiResult !== null && (
-        <div>
+        <div className="result-card">
           <h2>Calculation Results</h2>
 
           <p>Monthly EMI: ₹{emiResult.toFixed(2)}</p>
